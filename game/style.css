@@ -1,0 +1,33 @@
+/* Amber Archipelago page frame: the canvas is the whole game. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #101826; }
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #ffe9c4;
+}
+#stage {
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  position: relative;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+#sky {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #f2a65a;
+  cursor: crosshair;
+  touch-action: none;
+}
+#fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #1b2a44;
+}
+#fallback[hidden] { display: none; }
